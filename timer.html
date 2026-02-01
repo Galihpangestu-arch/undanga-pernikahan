@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitung Mundur | Galih & Sore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SECTION COUNTDOWN -->
+  <section class="section paper center">
+    <div class="ornament top"></div>
+
+    <p class="subtitle">Menyang Dinten Kabingahan</p>
+    <div class="divider"></div>
+
+    <h2 class="names">Galih & Sore</h2>
+
+    <p class="text">
+      InsyaAllah acara pernikahan kami akan dilaksanakan dalam:
+    </p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>Hari</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>Jam</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>Menit</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>Detik</small>
+      </div>
+    </div>
+
+    <p class="text">
+      Kula nyuwun rawuhipun saha donga pangestunipun Bapak/Ibu/Sedaya
+ing dinten ingkang pinilih punika.
+    </p>
+
+    <a href="lokasi.html" class="elegant-btn">
+      Lihat Lokasi
+      <a href="closing.html"></a>
+      
+
+    <div class="ornament bottom"></div>
+  </section>
+
+  <!-- SCRIPT COUNTDOWN -->
+  <script>
+    // GANTI TANGGAL & JAM ACARA
+    const weddingDate = new Date("2026-06-16 08:00:00").getTime();
+
+    const timer = setInterval(function () {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.querySelector(".countdown").innerHTML =
+          "<p class='text bold'>Hari Bahagia Telah Tiba 🤍</p>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, "0");
+      document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+    }, 1000);
+  </script>
+
+</body>
+</html>
